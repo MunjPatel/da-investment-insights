@@ -1,0 +1,28 @@
+{
+  "project_id": "01_da_investment_insights",
+  "title": "Investment & Distribution Insights Pack",
+  "role_family": "Data Analyst",
+  "target_employers": ["Nasdaq", "Vanguard", "BlackRock", "Fidelity", "PGIM"],
+  "domain": "Asset Management / Distribution Analytics",
+  "description": "End-to-end investment analytics pipeline: synthetic client-flow warehouse (DuckDB), KPI dictionary, SQL-driven aggregations, reconciliation tests, and an executive Streamlit dashboard with actionable distribution insights.",
+  "tech_stack": ["Python", "DuckDB", "SQL", "Streamlit", "Plotly", "Pandas", "pytest"],
+  "skills_demonstrated": [
+    "Data warehouse design",
+    "KPI definition & governance",
+    "SQL aggregation & window functions",
+    "Reconciliation / data quality testing",
+    "Executive dashboard design",
+    "Business insight communication"
+  ],
+  "deliverables": [
+    "data/warehouse.duckdb  — synthetic AUM/flows warehouse",
+    "src/kpi_definitions.json — governed KPI dictionary",
+    "scripts/build_warehouse.py — ETL + SQL aggregations",
+    "scripts/run_reconciliation.py — reconciliation checks",
+    "app/dashboard.py — Streamlit executive dashboard",
+    "RESEARCH_MEMO.md — insight memo with recommendation",
+    "tests/ — pytest suite"
+  ],
+  "version": "1.0.0",
+  "created": "2026-12-05"
+}

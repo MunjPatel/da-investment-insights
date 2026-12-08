@@ -1,0 +1,109 @@
+{
+  "version": "1.0",
+  "owner": "Distribution Analytics",
+  "last_updated": "2026-12-05",
+  "kpis": [
+    {
+      "id": "NET_FLOW",
+      "name": "Net Client Flow",
+      "category": "Flow",
+      "definition": "Total inflows minus total outflows for a given period and segment.",
+      "formula": "SUM(inflow_usd) - SUM(outflow_usd)",
+      "unit": "USD",
+      "granularity": ["daily", "monthly", "quarterly"],
+      "dimensions": ["product_category", "region", "client_type"],
+      "direction": "higher_is_better",
+      "threshold_warn_pct": -5.0,
+      "threshold_critical_pct": -15.0,
+      "notes": "Excludes market-value appreciation. Use for distribution health monitoring."
+    },
+    {
+      "id": "NET_FLOW_RATE",
+      "name": "Net Flow Rate",
+      "category": "Flow",
+      "definition": "Net flow as a percentage of beginning-of-period AUM.",
+      "formula": "NET_FLOW / BOP_AUM * 100",
+      "unit": "percent",
+      "granularity": ["monthly", "quarterly"],
+      "dimensions": ["product_category", "region"],
+      "direction": "higher_is_better",
+      "benchmark": 2.0,
+      "notes": "Industry benchmark for active equity is ~2% annually. Vanguard passive index averages 5–8%."
+    },
+    {
+      "id": "AUM",
+      "name": "Assets Under Management",
+      "category": "AUM",
+      "definition": "Total market value of client assets managed as of end-of-period.",
+      "formula": "BOP_AUM + NET_FLOW + MARKET_GAIN",
+      "unit": "USD",
+      "granularity": ["daily", "monthly"],
+      "dimensions": ["product_category", "region", "client_type"],
+      "direction": "higher_is_better",
+      "notes": "Includes both retail and institutional segments."
+    },
+    {
+      "id": "REDEMPTION_RATE",
+      "name": "Redemption Rate",
+      "category": "Risk",
+      "definition": "Total outflows as a percentage of beginning-of-period AUM.",
+      "formula": "SUM(outflow_usd) / BOP_AUM * 100",
+      "unit": "percent",
+      "granularity": ["monthly", "quarterly"],
+      "dimensions": ["product_category", "region"],
+      "direction": "lower_is_better",
+      "threshold_warn_pct": 8.0,
+      "threshold_critical_pct": 15.0,
+      "notes": "Elevated redemption rate is a leading indicator of outflow risk. Flag segments > 8%."
+    },
+    {
+      "id": "CLIENT_RETENTION_RATE",
+      "name": "Client Retention Rate",
+      "category": "Client",
+      "definition": "Percentage of clients who remain invested across consecutive periods.",
+      "formula": "retained_clients / bop_clients * 100",
+      "unit": "percent",
+      "granularity": ["quarterly", "annual"],
+      "dimensions": ["client_type", "region"],
+      "direction": "higher_is_better",
+      "benchmark": 92.0,
+      "notes": "Target > 92% for institutional, > 85% for retail."
+    },
+    {
+      "id": "REVENUE_YIELD",
+      "name": "Revenue Yield (Basis Points)",
+      "category": "Revenue",
+      "definition": "Estimated management fee revenue relative to average AUM.",
+      "formula": "fee_bps * AVG_AUM / 10000",
+      "unit": "USD",
+      "granularity": ["quarterly", "annual"],
+      "dimensions": ["product_category"],
+      "direction": "higher_is_better",
+      "notes": "Active equity typically 50–75 bps; passive index 3–10 bps; fixed income 25–40 bps."
+    },
+    {
+      "id": "GROSS_SALES",
+      "name": "Gross Sales",
+      "category": "Flow",
+      "definition": "Total new inflows from both new and existing clients in the period.",
+      "formula": "SUM(inflow_usd)",
+      "unit": "USD",
+      "granularity": ["monthly", "quarterly"],
+      "dimensions": ["product_category", "region", "channel"],
+      "direction": "higher_is_better",
+      "notes": "Leading indicator. Track separately from net flow to separate gross sales from redemption pressure."
+    },
+    {
+      "id": "MARKET_SHARE_FLOW",
+      "name": "Flow Market Share",
+      "category": "Competitive",
+      "definition": "Firm net flow as a share of total industry net flow for the product category.",
+      "formula": "FIRM_NET_FLOW / INDUSTRY_NET_FLOW * 100",
+      "unit": "percent",
+      "granularity": ["quarterly"],
+      "dimensions": ["product_category"],
+      "direction": "higher_is_better",
+      "notes": "Requires external benchmark data (Morningstar, ICI). Synthetic proxy used in this project."
+    }
+  ]
+}
